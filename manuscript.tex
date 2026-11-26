@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\title{Sharp additive bounds for multi-swap local search in metric dispersion}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Select a fixed number of sites in a finite metric space to maximize their total pairwise distance plus a sum of site rewards. Suppose that replacing at most $p$ sites can improve a configuration by at most $\eta$. Against any competitor differing in $r\ge p$ sites, we prove an additive gap bound of $r\eta/p+\epsilon r(r-p)/2$, where $\epsilon$ is the largest four-point defect of the metric. The two terms are simultaneously attained on scaled complete bipartite graph metrics. For a fixed metric and a fixed pair of configurations, we also determine the exact worst one-swap gap over all site rewards by a minimum-cost matching. At cardinality two this recovers the four-point defect from local-search gaps.
+\end{abstract}
+\noindent\textbf{Keywords.} Max-sum dispersion, four-point condition, local search, assignment duality, tree metrics.
+
+\section{Dispersion and the four-point defect}
+Let $(V,d)$ be a finite metric space, $1\le k<|V|$, and let $w:V\to\mathbb R$ be arbitrary. For a $k$-element set $S$, define its value by
+\[
+ F_w(S)=\sum_{x\in S}w(x)+\sum_{\{x,y\}\subseteq S}d(x,y).
+\]
+The second sum runs over unordered pairs of distinct sites. This objective allows a site to be attractive both for its individual reward and for its separation from the other selected sites. Signed rewards pose no difficulty: adding the same constant to every reward shifts all feasible values equally.
+
+For four distinct points form the three sums of distances obtained by pairing the points. Let $\epsilon$ be the largest difference between the greatest and second greatest sums, taking $\epsilon=0$ if there are fewer than four points. This convention uses twice the usual four-point hyperbolicity parameter. Buneman's characterization identifies $\epsilon=0$ with metrics representable by weighted trees, allowing additional vertices [1].
+
+Fix $\eta\ge0$. We call $S$ locally optimal within tolerance $\eta$ at radius $p$ if $F_w(U)-F_w(S)\le\eta$ for every $k$-set $U$ with $|U\setminus S|\le p$. Grinberg and Petrov studied maximum-perimeter subsets with site weights on ultrametric spaces [2]. Exchange criteria for exact local optimality form part of discrete convex analysis [3]. Cevallos, Eisenbrand and Zenklusen obtained approximation guarantees for max-sum diversification under negative-type assumptions [4]. Here we ask an additive question for arbitrary finite metrics: with the quartet defect held fixed, how much can a bounded exchange radius hide? The answer depends on the distance to the particular competitor, which may be much smaller than $k$.
+
+\section{A sharp radius bound}
+\textbf{Theorem 1.} Let $S$ be locally optimal within tolerance $\eta$ at radius $p\ge1$. For every $k$-set $T$ such that $r=|T\setminus S|\ge p$,
+\[
+ F_w(T)-F_w(S)\ \le\ \frac{r}{p}\eta+\frac{\epsilon}{2}r(r-p).
+\]
+For $r<p$, local optimality gives the bound $\eta$ directly. For each $r\ge2$, $1\le p\le r$, $\epsilon>0$ and $\eta\ge0$, there is an instance attaining the displayed bound with $T$ globally optimal.
+
+To see what a collection of simultaneous moves gains over its constituent moves, fix an ordering $a_1,\ldots,a_r$ of $S\setminus T$ and match these sites to $b_1,\ldots,b_r$ in $T\setminus S$. Choose a bijection minimizing the sum of its matched distances. For each $i$ let $g_i=F_w(S-a_i+b_i)-F_w(S)$, with the deletion and insertion understood as set operations. For $i<j$ write
+\[
+ q_{ij}=d(a_i,a_j)+d(b_i,b_j)-d(a_i,b_j)-d(b_i,a_j).
+\]
+
+\textbf{Lemma 2.} For $I\subseteq\{1,\ldots,r\}$ let $S_I$ perform precisely the matched moves in $I$. Then
+\[
+ F_w(S_I)-F_w(S)=\sum_{i\in I}g_i+\sum_{i<j,\ i,j\in I}q_{ij},
+ \qquad q_{ij}\le\epsilon .
+\]
+\textit{Proof.} Rewards are additive. A distance term with one moving endpoint has the same change in the simultaneous and the individual evaluations. A pair of moving endpoints changes from $d(a_i,a_j)$ to $d(b_i,b_j)$. The two individual evaluations instead give the sum $d(b_i,a_j)+d(a_i,b_j)-2d(a_i,a_j)$. Their difference is $q_{ij}$. This proves the identity for every matching. To obtain the inequality, interchange the partners of $a_i$ and $a_j$. Minimality of the chosen matching gives
+\[
+ d(a_i,b_i)+d(a_j,b_j)\le d(a_i,b_j)+d(a_j,b_i).
+\]
+The right side is therefore the larger of the two alternative pair sums against which $d(a_i,a_j)+d(b_i,b_j)$ is compared. The definition of the defect gives the assertion. $\square$
+
+\textit{Proof of Theorem 1.} For $r=1$ the claim is the defining local bound. Suppose $r\ge2$ and put $G=\sum_i g_i$ and $Q=\sum_{i<j}q_{ij}$. Choose $I$ uniformly from all $p$-subsets of indices. Each index is selected with probability $p/r$ and each pair with probability $p(p-1)/(r(r-1))$. Lemma 2 and the local bound give
+\[
+ \frac{p}{r}G+\frac{p(p-1)}{r(r-1)}Q\le\eta.
+\]
+Applying the same identity to the full index set gives the gap $G+Q$. Consequently it is at most $r\eta/p+(r-p)Q/(r-1)$. Since $Q\le\binom r2\epsilon$ and $r-p\ge0$, the stated estimate follows. The intermediate bound retains the actual quartet contributions and can be strictly smaller.
+
+For sharpness take two parts $A,B$ of size $r$ in a complete bipartite graph. Give each edge length $\lambda=\epsilon/2$ and use the shortest-path metric. Distinct sites in one part are at distance $2\lambda$. A quartet split two and two has pair sums $4\lambda,2\lambda,2\lambda$. All other quartet types have equal pair sums, so the defect is exactly $\epsilon$. Put $S=A$, $T=B$, and give each right site reward $\lambda(r-p)+\eta/p$ and each left site reward zero. In a configuration with $t$ right sites, exactly $t(r-t)$ pairs run across the two parts. Each such pair loses $\lambda$ relative to the all-left dispersion. Thus the gain is
+\[
+ H(t)=\lambda t(t-p)+t\eta/p.
+\]
+For $0\le t\le p$ this is at most $\eta$, and $H(p)=\eta$. Convexity on $[0,r]$ puts the maximum at an endpoint. Since $H(r)\ge H(0)=0$, the all-right set is optimal and its gain attains the bound. $\square$
+
+For example, in the unscaled graph with parts of size six, take $p=2$ and $\eta=0$. A right site then receives reward four. One move loses one unit, two moves tie, and moving all six sites gains 24. The example concerns the best value immediately accessible at a given radius. An algorithm that traverses ties may leave the starting configuration.
+
+\section{The exact one-swap gap for a fixed comparison}
+The coefficient in Theorem 1 is a worst case over metrics. For radius one, the distance matrix itself determines a sharper quantity. Fix $S,T$ of equal size with $r\ge1$, and write $A=S\setminus T$, $B=T\setminus S$. Define $D(A)$ as the sum of distances over unordered pairs in $A$, and $C(A,B)=\sum_{a\in A,b\in B}d(a,b)$. Let $M(A,B)$ be the minimum total distance of a bijection between $A$ and $B$. Put
+\[
+ Q_d(S,T)=D(A)+D(B)-C(A,B)+M(A,B).
+\]
+In particular, the common sites disappear from this expression.
+
+\textbf{Theorem 3.} For every $\eta\ge0$, the maximum of $F_w(T)-F_w(S)$ over all site rewards making $S$ one-swap locally optimal within tolerance $\eta$ equals $r\eta+Q_d(S,T)$.
+
+\textit{Proof.} In Lemma 2 the crossed terms summed over all pairs comprise all the distances in $C(A,B)$ except the matched ones. Thus $Q=Q_d(S,T)$ and the upper bound follows from $g_i\le\eta$. For attainment we construct rewards making every matched exchange tight while respecting all other local inequalities.
+
+Let $U(x)=\sum_{s\in S}d(x,s)$ and write $z_x=w(x)+U(x)$. A swap from $a\in S$ to $b\notin S$ gains $z_b-z_a-d(a,b)$. Abbreviate $d_{ij}=d(a_i,b_j)$ for a minimum matching numbered along its diagonal. We seek numbers $v_i$ satisfying $v_j-v_i\le d_{ij}-d_{jj}$ for every ordered pair. In the directed graph on the indices give arc $ij$ length $d_{ij}-d_{jj}$. Every simple directed cycle has nonnegative length, since reassigning its partners cyclically cannot reduce the matching cost. Add a source with a zero-length arc to every index. Shortest-path lengths from this source are finite and satisfy the desired inequalities.
+
+Set $z_{a_i}=v_i$ and $z_{b_j}=v_j+d_{jj}+\eta$. Then all swaps from $A$ to $B$ gain at most $\eta$, with equality along the matching. Give each selected common site a sufficiently large $z$ and every site outside $S\cup T$ a sufficiently small $z$. Finiteness ensures that these choices enforce the same upper bound on all remaining swaps. Finally take $w(x)=z_x-U(x)$. Lemma 2 now gives the asserted value. $\square$
+
+\textbf{Corollary 4.} If $|V|\ge4$, the largest global optimality gap achievable by an exact one-swap local optimum of cardinality two, allowing arbitrary site rewards on the given metric, equals $\epsilon$.
+ 
+\textit{Proof.} Theorem 1 bounds every gap by $\epsilon$. Choose a quartet realizing the defect and let $S,T$ be the two pairs whose combined internal distances form the greatest pair sum. In Theorem 3, $C-M$ equals the larger of the two alternative pairing costs. Hence $Q_d(S,T)=\epsilon$. The rewards furnished by that theorem attain the upper bound. $\square$
+
+In particular, a metric has exact single-swap optimality at cardinality two for every system of rewards precisely when it is a tree metric [1]. At higher cardinalities Theorem 3 gives the gap for a specified competitor using one assignment problem. For radius greater than one, the averaging argument does not construct site rewards saturating all constraints for an arbitrary fixed metric. Determining the corresponding fixed-metric extremum without enumerating the entire exchange neighbourhood remains a separate question.
+
+\section{Reproducibility}
+The companion Python program enumerates all 771 connected labelled simple graphs on two through five vertices. It uses unweighted shortest-path distances, rewards $w(i)=(i\bmod 3)-1$ for zero-based labels, and every nontrivial cardinality. For each distinct ordered pair of feasible sets it computes a minimum matching by enumeration and compares the matched expansion with the directly evaluated objective. It tests 162,262 identities and 206,170 radius inequalities using integer arithmetic. It separately checks the bipartite construction for $2\le r\le7$, every $1\le p\le r$, unit edge lengths and $\eta=p$.
+
+The Lean file proves the quartet bound from the uncrossing inequality, its finite-sum version, the scalar radius estimate from the averaged inequality, and a polynomial identity for the one-swap sharpness construction. The existence of the matching, the sampling argument, and the shortest-path reward construction are justified by the written proofs. OpenAI Codex developed this draft, the proofs and the accompanying code. Independent mathematical review and a full priority search remain outstanding.
+\section*{References}
+[1] P. Buneman, A note on the metric properties of trees, Journal of Combinatorial Theory, Series B 17 (1974), 48--50. DOI 10.1016/0095-8956(74)90047-1.
+
+[2] D. Grinberg and F. Petrov, A greedoid and a matroid inspired by Bhargava's $p$-orderings, Electronic Journal of Combinatorics 28 (2021), article P3.6. Extended version arXiv:1909.01965.
+
+[3] K. Murota, Discrete Convex Analysis, SIAM, 2003, Chapter 6. DOI 10.1137/1.9780898718508.
+
+[4] A. Cevallos, F. Eisenbrand and R. Zenklusen, An improved analysis of local search for max-sum diversification, Mathematics of Operations Research (2019). DOI 10.1287/moor.2018.0982.
+\end{document}
