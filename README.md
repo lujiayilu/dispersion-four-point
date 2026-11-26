@@ -11,3 +11,5 @@ Run `python verify.py` with Python 3. The script needs only the standard library
 With elan installed, run `lake update`, `lake exe cache get` and `lake build`. The project pins Lean and mathlib to v4.24.0. The CI workflow also inspects the axioms of the compiled results.
 
 Lean verifies the pairwise defect estimate, finite summation, the scalar radius bound from the averaging inequality, and an algebraic sharpness identity. The manuscript supplies the combinatorial averaging, fixed-metric extremal construction, and reduction from the subset objective. The manuscript is a research draft with AI assistance and has not been peer reviewed.
+
+[Prior-art check and limits of the novelty claim](PRIOR-ART.md)
