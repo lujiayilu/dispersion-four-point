@@ -36,4 +36,15 @@ theorem aggregate {V I : Type*} (d : V → V → ℝ) (E : Finset I) (i j : I �
 theorem bipartite_gap (r t : ℝ) :
     t*(r-1) - t*(r-t) = t*(t-1) := by ring
 
+/-- The averaged p-swap inequality is supplied in denominator-free form. -/
+theorem radius_bound (r p G Q ε η : ℝ) (hr : 1 < r) (hp : 0 ≤ p)
+    (hpr : p ≤ r) (total : 2*Q ≤ ε*r*(r-1))
+    (avg : p*(r-1)*G+p*(p-1)*Q ≤ r*(r-1)*η) :
+    2*p*(G+Q) ≤ 2*r*η + p*ε*r*(r-p) := by
+  by_contra! bad
+  have hpos := mul_pos (sub_pos.mpr bad) (sub_pos.mpr hr)
+  have hnon := mul_nonneg (mul_nonneg hp (sub_nonneg.mpr hpr)) (sub_nonneg.mpr total)
+  nlinarith only [hpos, hnon, avg]
+
 end Dispersion
+
